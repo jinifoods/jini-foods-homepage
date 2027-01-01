@@ -31,11 +31,15 @@ document.addEventListener("DOMContentLoaded", async () => {
         label.textContent = info.ko;
         pin.appendChild(label);
 
+        const iconWrap = document.createElement("span");
+        iconWrap.className = `log-map-pin-icon status-${row.status}`;
+
         const img = document.createElement("img");
         img.src = markerImg;
         img.alt = `${statusLabel}: ${info.ko}`;
         img.title = `${statusLabel}: ${info.ko}`;
-        pin.appendChild(img);
+        iconWrap.appendChild(img);
+        pin.appendChild(iconWrap);
 
         markersRoot.appendChild(pin);
       });
