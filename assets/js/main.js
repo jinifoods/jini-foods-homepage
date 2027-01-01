@@ -98,14 +98,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // 진출로그 지도 컨테이너선 애니메이션 - 지도가 화면에 보일 때 출발
-// 배 A: 남아프리카공화국 아래 지점에서 처음 출발한 뒤, 화면 밖(왼쪽)에서 나타나는 순환으로 전환
-// 배 B: 배 A가 오른쪽으로 절반쯤 사라졌을 때 왼쪽 화면 밖에서 나타나 순환 (지구가 둥그니 계속 도는 느낌)
+// 남아프리카공화국 아래 지점에서 처음 출발한 뒤, 오른쪽 화면 밖으로 사라지자마자
+// 왼쪽 화면 밖에서 바로 다시 나타나는 순환으로 전환 (배는 한 번에 한 대만 보임)
 document.addEventListener("DOMContentLoaded", () => {
   const shipA = document.querySelector(".log-map-ship-a");
-  const shipB = document.querySelector(".log-map-ship-b");
   const map = document.querySelector(".log-map");
 
-  if (shipA && shipB && map) {
+  if (shipA && map) {
     const startSailing = () => {
       shipA.classList.add("is-sailing");
       shipA.addEventListener(
@@ -113,10 +112,6 @@ document.addEventListener("DOMContentLoaded", () => {
         () => {
           shipA.classList.remove("is-sailing");
           shipA.classList.add("is-looping");
-          // 순환 구간(100s)의 79.2%만큼 지난 시점 = 배 A가 아직 오른쪽에 온전히 남아있는 상태에서
-          // 막 화면 밖으로 빠져나가기 시작하는 순간. 그때 배 B가 왼쪽 화면 밖에서 나타나도록 해서
-          // 두 배가 겹쳐 보이는 구간을 넉넉히 확보한다. 이후로는 계속 같은 간격으로 반복된다.
-          setTimeout(() => shipB.classList.add("is-sailing"), 79200);
         },
         { once: true }
       );

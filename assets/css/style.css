@@ -1093,21 +1093,13 @@ body.intro-active {
   left: 14.5%;
 }
 
-.log-map-ship-b {
-  left: -25%;
-}
-
 /* 첫 출발: 남아프리카공화국 아래 지점에서 한 번만 출발 */
 .log-map-ship-a.is-sailing {
   animation: sail-depart 69.6s linear 1 forwards;
 }
 
-/* 이후부터는 화면 밖(왼쪽)에서 나타나 계속 순환 */
+/* 이후부터는 오른쪽 화면 밖으로 사라지자마자 왼쪽 화면 밖에서 나타나 계속 순환 */
 .log-map-ship-a.is-looping {
-  animation: sail-loop 100s linear infinite;
-}
-
-.log-map-ship-b.is-sailing {
   animation: sail-loop 100s linear infinite;
 }
 
