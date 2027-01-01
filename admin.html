@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>관리자 · 지니김치</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="assets/favicon.svg?v=3" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/css/style.css?v=3" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html?nointro=1" class="logo">
+      <img src="assets/favicon.svg" alt="" class="logo-icon" />
+      <img src="assets/wordmark.svg" alt="지니김치 GENIE KIMCHI" class="logo-wordmark" />
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="section" id="login-section">
+    <div class="container">
+      <p class="eyebrow">Admin</p>
+      <h1 class="section-title">관리자 로그인</h1>
+      <form id="login-form" class="contact-form" novalidate>
+        <div class="form-row">
+          <label for="login-email">이메일</label>
+          <input id="login-email" type="email" required autocomplete="username" />
+        </div>
+        <div class="form-row">
+          <label for="login-password">비밀번호</label>
+          <input id="login-password" type="password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary">로그인</button>
+        <p id="login-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="admin-section" hidden>
+    <div class="container">
+      <div class="admin-header-row">
+        <h1 class="section-title">진출로그 관리</h1>
+        <button id="logout-btn" class="btn">로그아웃</button>
+      </div>
+
+      <h2 class="admin-subtitle">국가 현황</h2>
+      <form id="country-form" class="contact-form admin-inline-form" novalidate>
+        <div class="form-row">
+          <label for="country-select">국가</label>
+          <select id="country-select" required></select>
+        </div>
+        <div class="form-row">
+          <label for="status-select">상태</label>
+          <select id="status-select" required>
+            <option value="negotiating">협상중</option>
+            <option value="contract">계약체결</option>
+            <option value="shipping">선적/항해중</option>
+            <option value="selling">판매중</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary">국가 추가</button>
+        <p id="country-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="country-list" class="admin-list"></div>
+
+      <h2 class="admin-subtitle">게시글 (진출준비 · 진출스토리 · 현지반응)</h2>
+      <form id="post-form" class="contact-form" novalidate>
+        <input type="hidden" id="post-edit-id" value="" />
+        <div class="form-row">
+          <label for="post-category">구분</label>
+          <select id="post-category" required>
+            <option value="prep">진출 준비</option>
+            <option value="launch">진출 스토리</option>
+            <option value="reaction">현지 반응</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="post-country">관련 국가 (선택)</label>
+          <select id="post-country">
+            <option value="">해당 없음</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="post-date">날짜</label>
+          <input id="post-date" type="date" required />
+        </div>
+        <div class="form-row">
+          <label for="post-title">제목</label>
+          <input id="post-title" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="post-body">내용</label>
+          <textarea id="post-body" rows="5" required></textarea>
+        </div>
+        <div class="form-row">
+          <label for="post-images">사진 첨부 (선택, 여러 장 가능)</label>
+          <input id="post-images" type="file" accept="image/*" multiple />
+        </div>
+        <button type="submit" class="btn btn-primary" id="post-submit-btn">게시글 등록</button>
+        <button type="button" class="btn" id="post-cancel-btn" hidden>수정 취소</button>
+        <p id="post-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="post-list" class="admin-list"></div>
+    </div>
+  </section>
+</main>
+
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/country-map.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

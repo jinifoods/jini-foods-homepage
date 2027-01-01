@@ -179,22 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 진출 로그 필터
-  const filterButtons = document.querySelectorAll(".filter-btn");
-  const entries = document.querySelectorAll(".log-entry");
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      filterButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      const stage = btn.dataset.stage;
-      entries.forEach((entry) => {
-        const match = stage === "all" || entry.dataset.stage === stage;
-        entry.hidden = !match;
-      });
-    });
-  });
+  // 진출 로그 필터는 assets/js/log-dynamic.js에서 게시글 로딩 후 연결합니다
 
   // 문의폼 (Web3Forms) 제출
   const contactForm = document.querySelector("#contact-form");

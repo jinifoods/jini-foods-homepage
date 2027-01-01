@@ -1030,6 +1030,63 @@ body.intro-active {
   color: var(--color-accent);
 }
 
+/* ----- Admin page ----- */
+.admin-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.admin-subtitle {
+  margin-top: 48px;
+  margin-bottom: 16px;
+  font-size: 1.3rem;
+}
+
+.admin-inline-form {
+  max-width: 480px;
+}
+
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.admin-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border, #e0dcd4);
+  border-radius: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-list-item span {
+  flex: 1;
+  min-width: 140px;
+}
+
+.admin-list-item-post {
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.admin-list-item-post > div:first-child {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-list-item-post > div:last-child {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 /* ----- Footer ----- */
 .site-footer {
   padding: 40px 0;

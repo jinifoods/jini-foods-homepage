@@ -1,0 +1,127 @@
+// 국가 코드 → 세계지도(world-map.jpg) 위 위치(%) 및 한글 국가명 매핑
+// 위치는 지도 이미지를 실제로 분석해 좌표를 잡은 값이며, 국가 선택 시 자동으로 적용됩니다.
+window.JINI_COUNTRIES = [
+  { code: "GB", ko: "영국", left: 8, top: 25.5 },
+  { code: "IE", ko: "아일랜드", left: 6, top: 24 },
+  { code: "FR", ko: "프랑스", left: 10, top: 28 },
+  { code: "ES", ko: "스페인", left: 6.5, top: 32 },
+  { code: "PT", ko: "포르투갈", left: 5, top: 32 },
+  { code: "DE", ko: "독일", left: 13, top: 23 },
+  { code: "NL", ko: "네덜란드", left: 11, top: 22 },
+  { code: "BE", ko: "벨기에", left: 11, top: 23 },
+  { code: "CH", ko: "스위스", left: 12, top: 26 },
+  { code: "IT", ko: "이탈리아", left: 13.5, top: 29 },
+  { code: "AT", ko: "오스트리아", left: 14, top: 25 },
+  { code: "PL", ko: "폴란드", left: 17, top: 22 },
+  { code: "CZ", ko: "체코", left: 15, top: 24 },
+  { code: "HU", ko: "헝가리", left: 18, top: 26 },
+  { code: "RO", ko: "루마니아", left: 21, top: 27 },
+  { code: "BG", ko: "불가리아", left: 20, top: 28 },
+  { code: "GR", ko: "그리스", left: 19.5, top: 30.5 },
+  { code: "SE", ko: "스웨덴", left: 15.5, top: 17 },
+  { code: "NO", ko: "노르웨이", left: 13.5, top: 16 },
+  { code: "FI", ko: "핀란드", left: 17.5, top: 16 },
+  { code: "DK", ko: "덴마크", left: 13, top: 21 },
+  { code: "UA", ko: "우크라이나", left: 22.5, top: 26 },
+  { code: "RU", ko: "러시아", left: 21, top: 20 },
+  { code: "RS", ko: "세르비아", left: 18.5, top: 27 },
+  { code: "HR", ko: "크로아티아", left: 16, top: 27 },
+  { code: "TR", ko: "튀르키예", left: 22, top: 30 },
+  { code: "IL", ko: "이스라엘", left: 21, top: 33 },
+  { code: "JO", ko: "요르단", left: 21.5, top: 34 },
+  { code: "SA", ko: "사우디아라비아", left: 23, top: 38 },
+  { code: "AE", ko: "아랍에미리트", left: 25, top: 37.35 },
+  { code: "QA", ko: "카타르", left: 25, top: 38 },
+  { code: "KW", ko: "쿠웨이트", left: 24, top: 36 },
+  { code: "IQ", ko: "이라크", left: 23.5, top: 33 },
+  { code: "IR", ko: "이란", left: 27, top: 35 },
+  { code: "PK", ko: "파키스탄", left: 29, top: 37 },
+  { code: "IN", ko: "인도", left: 31, top: 40 },
+  { code: "NP", ko: "네팔", left: 32, top: 37 },
+  { code: "BD", ko: "방글라데시", left: 33, top: 40 },
+  { code: "LK", ko: "스리랑카", left: 31, top: 44 },
+  { code: "AF", ko: "아프가니스탄", left: 28, top: 35 },
+  { code: "KZ", ko: "카자흐스탄", left: 26, top: 24 },
+  { code: "UZ", ko: "우즈베키스탄", left: 25, top: 27 },
+  { code: "MN", ko: "몽골", left: 38, top: 24 },
+  { code: "CN", ko: "중국", left: 38, top: 31 },
+  { code: "KR", ko: "대한민국", left: 44.25, top: 32.65 },
+  { code: "JP", ko: "일본", left: 46.5, top: 32 },
+  { code: "TW", ko: "대만", left: 41, top: 37 },
+  { code: "HK", ko: "홍콩", left: 40, top: 36 },
+  { code: "VN", ko: "베트남", left: 38, top: 41 },
+  { code: "LA", ko: "라오스", left: 37, top: 39 },
+  { code: "KH", ko: "캄보디아", left: 36.25, top: 44.41 },
+  { code: "TH", ko: "태국", left: 36.5, top: 41 },
+  { code: "MM", ko: "미얀마", left: 35, top: 39 },
+  { code: "PH", ko: "필리핀", left: 41, top: 42 },
+  { code: "MY", ko: "말레이시아", left: 38, top: 46 },
+  { code: "SG", ko: "싱가포르", left: 38, top: 47 },
+  { code: "ID", ko: "인도네시아", left: 45, top: 49 },
+  { code: "AU", ko: "호주", left: 48, top: 58 },
+  { code: "NZ", ko: "뉴질랜드", left: 57, top: 64 },
+  { code: "PG", ko: "파푸아뉴기니", left: 50, top: 48 },
+  { code: "CA", ko: "캐나다", left: 77.5, top: 23.53 },
+  { code: "US", ko: "미국", left: 80, top: 30.59 },
+  { code: "MX", ko: "멕시코", left: 77, top: 36 },
+  { code: "CU", ko: "쿠바", left: 82, top: 35 },
+  { code: "GT", ko: "과테말라", left: 76, top: 38 },
+  { code: "CO", ko: "콜롬비아", left: 86, top: 45 },
+  { code: "VE", ko: "베네수엘라", left: 89, top: 44 },
+  { code: "EC", ko: "에콰도르", left: 84, top: 47 },
+  { code: "PE", ko: "페루", left: 85, top: 50 },
+  { code: "BR", ko: "브라질", left: 92, top: 51 },
+  { code: "BO", ko: "볼리비아", left: 87, top: 53 },
+  { code: "CL", ko: "칠레", left: 86, top: 60 },
+  { code: "AR", ko: "아르헨티나", left: 88, top: 60 },
+  { code: "PY", ko: "파라과이", left: 89, top: 54 },
+  { code: "UY", ko: "우루과이", left: 91, top: 58 },
+  { code: "MA", ko: "모로코", left: 6, top: 33 },
+  { code: "DZ", ko: "알제리", left: 9, top: 37 },
+  { code: "TN", ko: "튀니지", left: 12, top: 34 },
+  { code: "LY", ko: "리비아", left: 16, top: 38 },
+  { code: "EG", ko: "이집트", left: 19, top: 35 },
+  { code: "NG", ko: "나이지리아", left: 12, top: 45 },
+  { code: "GH", ko: "가나", left: 8, top: 45 },
+  { code: "CI", ko: "코트디부아르", left: 6, top: 44 },
+  { code: "SN", ko: "세네갈", left: 2, top: 42 },
+  { code: "ET", ko: "에티오피아", left: 20, top: 43 },
+  { code: "KE", ko: "케냐", left: 20, top: 47 },
+  { code: "TZ", ko: "탄자니아", left: 19.5, top: 49 },
+  { code: "CD", ko: "콩고민주공화국", left: 16, top: 47 },
+  { code: "ZA", ko: "남아프리카공화국", left: 14.5, top: 57 },
+  { code: "AO", ko: "앙골라", left: 12, top: 50 },
+  { code: "MZ", ko: "모잠비크", left: 19, top: 53 },
+  { code: "MG", ko: "마다가스카르", left: 22, top: 53 },
+].sort((a, b) => a.ko.localeCompare(b.ko, "ko"));
+
+window.JINI_COUNTRY_BY_CODE = Object.fromEntries(
+  window.JINI_COUNTRIES.map((c) => [c.code, c])
+);
+
+window.countryFlagEmoji = function (code) {
+  if (!code || code.length !== 2) return "";
+  return String.fromCodePoint(
+    ...[...code.toUpperCase()].map((ch) => 127397 + ch.charCodeAt(0))
+  );
+};
+
+window.STATUS_LABELS = {
+  negotiating: "협상중",
+  contract: "계약체결",
+  shipping: "선적/항해중",
+  selling: "판매중",
+};
+
+window.STATUS_MARKER_IMG = {
+  negotiating: "assets/img/negotiating-marker.png",
+  contract: "assets/img/contract-marker.png",
+  shipping: "assets/img/shipping-marker.png",
+  selling: "assets/img/selling-marker.png",
+};
+
+window.CATEGORY_LABELS = {
+  prep: "진출 준비",
+  launch: "진출 스토리",
+  reaction: "현지 반응",
+};

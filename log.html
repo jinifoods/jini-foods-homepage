@@ -81,44 +81,8 @@
           <span class="log-map-marker-label">South Korea</span>
           <img src="assets/favicon.svg" alt="" class="log-map-marker-icon" />
         </div>
-        <div class="log-map-pin" style="left: 13%; top: 23.53%;">
-          <span class="log-map-pin-label">Germany</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 독일" title="협상 중: 독일" />
-        </div>
-        <div class="log-map-pin" style="left: 23%; top: 28.24%;">
-          <span class="log-map-pin-label">Romania</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 루마니아" title="협상 중: 루마니아" />
-        </div>
-        <div class="log-map-pin" style="left: 8%; top: 25.88%;">
-          <span class="log-map-pin-label">UK</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 영국" title="협상 중: 영국" />
-        </div>
-        <div class="log-map-pin" style="left: 6.5%; top: 32.06%;">
-          <span class="log-map-pin-label">Spain</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 스페인" title="협상 중: 스페인" />
-        </div>
-        <div class="log-map-pin" style="left: 18%; top: 31.18%;">
-          <span class="log-map-pin-label">Hungary</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 헝가리" title="협상 중: 헝가리" />
-        </div>
-        <div class="log-map-pin" style="left: 77.5%; top: 23.53%;">
-          <span class="log-map-pin-label">Canada</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 캐나다" title="협상 중: 캐나다" />
-        </div>
-        <div class="log-map-pin" style="left: 80%; top: 30.59%;">
-          <span class="log-map-pin-label">USA</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 미국" title="협상 중: 미국" />
-        </div>
-        <div class="log-map-pin" style="left: 25%; top: 37.35%;">
-          <span class="log-map-pin-label">UAE</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 아랍에미리트" title="협상 중: 아랍에미리트" />
-        </div>
-        <div class="log-map-pin" style="left: 36.25%; top: 44.41%;">
-          <span class="log-map-pin-label">Cambodia</span>
-          <img src="assets/img/negotiating-marker.png" alt="협상 중: 캄보디아" title="협상 중: 캄보디아" />
-        </div>
+        <div id="log-map-markers"></div>
       </div>
-      <span class="placeholder-note">아래 항목은 형식을 보여주기 위한 예시이며, 실제 자료 수신 후 교체·추가됩니다</span>
     </div>
   </section>
 
@@ -131,52 +95,7 @@
         <button class="filter-btn" data-stage="reaction">현지 반응</button>
       </div>
 
-      <div class="timeline">
-
-        <article class="log-entry" data-stage="reaction">
-          <div class="log-meta">
-            <span class="log-country">🇺🇸 미국 (예시)</span>
-            <span class="stage-badge">현지 반응</span>
-            <span class="log-date">2026.08 (예시 날짜)</span>
-          </div>
-          <div class="log-card">
-            <h3>[예시] 현지 매장 판매 및 소비자 반응</h3>
-            <p>실제 진출 스토리, 판매 현장 사진, 소비자가 지니김치를 맛보는 영상 등이 이곳에 들어갈 예정입니다.</p>
-            <div class="log-media">
-              <div class="media-box">사진 준비 중</div>
-              <div class="media-box">영상 준비 중</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="log-entry" data-stage="launch">
-          <div class="log-meta">
-            <span class="log-country">🇯🇵 일본 (예시)</span>
-            <span class="stage-badge">진출 스토리</span>
-            <span class="log-date">2026.07 (예시 날짜)</span>
-          </div>
-          <div class="log-card">
-            <h3>[예시] 현지 유통망 입점 스토리</h3>
-            <p>진출 과정에서의 에피소드와 배경 이야기가 이곳에 들어갈 예정입니다.</p>
-            <div class="log-media">
-              <div class="media-box">사진 준비 중</div>
-            </div>
-          </div>
-        </article>
-
-        <article class="log-entry" data-stage="prep">
-          <div class="log-meta">
-            <span class="log-country">🇻🇳 베트남 (예시)</span>
-            <span class="stage-badge">진출 준비</span>
-            <span class="log-date">2026.06 (예시 날짜)</span>
-          </div>
-          <div class="log-card">
-            <h3>[예시] 수출 준비 진행 상황</h3>
-            <p>인증, 파트너십, 현지화 등 진출을 위한 준비 과정이 이곳에 기록될 예정입니다.</p>
-          </div>
-        </article>
-
-      </div>
+      <div class="timeline" id="log-timeline"></div>
 
       <p class="log-more">더 많은 진출 로그가 계속 업데이트될 예정입니다.</p>
     </div>
@@ -202,6 +121,10 @@
   </div>
 </footer>
 
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/country-map.js"></script>
+<script src="assets/js/log-dynamic.js"></script>
 <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>
