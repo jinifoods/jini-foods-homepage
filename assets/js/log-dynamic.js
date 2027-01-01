@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const label = document.createElement("span");
         label.className = "log-map-pin-label";
-        label.textContent = info.ko;
+        label.innerHTML = `${info.ko}<span class="label-en">${info.en}</span>`;
         pin.appendChild(label);
 
         const iconWrap = document.createElement("span");
@@ -36,8 +36,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const img = document.createElement("img");
         img.src = markerImg;
-        img.alt = `${statusLabel}: ${info.ko}`;
-        img.title = `${statusLabel}: ${info.ko}`;
+        img.alt = `${statusLabel}: ${info.ko} (${info.en})`;
+        img.title = `${statusLabel}: ${info.ko} (${info.en})`;
         iconWrap.appendChild(img);
         pin.appendChild(iconWrap);
 
