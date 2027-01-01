@@ -48,22 +48,14 @@
     <div class="container">
       <p class="eyebrow">Packaging</p>
       <h2 class="section-title">지니김치의 포장재</h2>
-      <div class="packaging-flex">
-        <div class="packaging-visual">패키지 이미지 준비 중</div>
-        <div class="packaging-text">
-          <p>
-            [임시 콘텐츠] 지니김치 포장 디자인과 형식에 대한 설명이 들어갈 영역입니다.
-            향후 QR코드 등을 통해 PPWR(포장·포장폐기물 규정) 대응 제품 정보를 제공하는
-            역할로 확장될 예정입니다.
-          </p>
-          <div class="tag-list">
-            <span class="tag">QR 제품정보 (예정)</span>
-            <span class="tag">PPWR 대응 (예정)</span>
-            <span class="tag">지속가능 포장</span>
-          </div>
-        </div>
-      </div>
-      <span class="placeholder-note">자료 수신 후 교체 예정</span>
+      <p class="section-lead">
+        지니김치가 사용하는 포장재별 사양과, 국가별 언어로 확인할 수 있는 분리배출 안내를 소개합니다.
+        <span class="section-lead-en">
+          Specifications for each packaging material we use, and recycling guidance available in
+          each export market's language.
+        </span>
+      </p>
+      <div id="packaging-list-public" class="packaging-grid"></div>
     </div>
   </section>
 
@@ -88,6 +80,11 @@
   </div>
 </footer>
 
+<script src="assets/js/vendor/supabase.js"></script>
+<script src="assets/js/vendor/qrcode.js"></script>
+<script src="assets/js/supabase-config.js"></script>
+<script src="assets/js/packaging-data.js"></script>
+<script src="assets/js/packaging-dynamic.js"></script>
 <script src="assets/js/main.js?v=3"></script>
 </body>
 </html>

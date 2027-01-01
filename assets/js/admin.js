@@ -40,6 +40,7 @@ async function refreshAuthUI() {
     adminSection.hidden = false;
     loadCountries();
     loadPosts();
+    loadPackaging();
   } else {
     loginSection.hidden = false;
     adminSection.hidden = true;
@@ -207,13 +208,13 @@ async function loadPosts() {
   });
 }
 
-async function uploadImages(files) {
+async function uploadImages(files, bucket = "log-images") {
   const urls = [];
   for (const file of files) {
     const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name}`;
-    const { error } = await client.storage.from("log-images").upload(path, file);
+    const { error } = await client.storage.from(bucket).upload(path, file);
     if (error) throw error;
-    const { data } = client.storage.from("log-images").getPublicUrl(path);
+    const { data } = client.storage.from(bucket).getPublicUrl(path);
     urls.push(data.publicUrl);
   }
   return urls;
@@ -263,6 +264,132 @@ postForm.addEventListener("submit", async (e) => {
   }
 });
 
+// ---------- 포장재 ----------
+
+const packagingForm = document.querySelector("#packaging-form");
+const packagingStatusMsg = document.querySelector("#packaging-status");
+const packagingList = document.querySelector("#packaging-list");
+const packagingEditId = document.querySelector("#packaging-edit-id");
+const packagingSubmitBtn = document.querySelector("#packaging-submit-btn");
+const packagingCancelBtn = document.querySelector("#packaging-cancel-btn");
+const packagingCategorySelect = document.querySelector("#packaging-category");
+
+function populatePackagingCategorySelect() {
+  Object.entries(window.PACKAGING_CATEGORIES).forEach(([value, label]) => {
+    const opt = document.createElement("option");
+    opt.value = value;
+    opt.textContent = label;
+    packagingCategorySelect.appendChild(opt);
+  });
+}
+
+function resetPackagingForm() {
+  packagingForm.reset();
+  packagingEditId.value = "";
+  packagingSubmitBtn.textContent = "자재 추가";
+  packagingCancelBtn.hidden = true;
+}
+
+packagingCancelBtn.addEventListener("click", resetPackagingForm);
+
+async function loadPackaging() {
+  const { data, error } = await client
+    .from("packaging_materials")
+    .select("*")
+    .order("created_at", { ascending: true });
+
+  packagingList.innerHTML = "";
+  if (error) {
+    packagingList.textContent = "불러오기 실패: " + error.message;
+    return;
+  }
+
+  data.forEach((item) => {
+    const categoryLabel = window.PACKAGING_CATEGORIES[item.category] || item.category;
+
+    const listItem = document.createElement("div");
+    listItem.className = "admin-list-item admin-list-item-post";
+
+    const summary = document.createElement("div");
+    summary.innerHTML = `<strong>[${categoryLabel}] ${item.name}</strong><br>${item.size || ""} ${item.weight ? "· " + item.weight : ""}`;
+    listItem.appendChild(summary);
+
+    const actions = document.createElement("div");
+
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "btn";
+    editBtn.textContent = "수정";
+    editBtn.addEventListener("click", () => {
+      packagingEditId.value = item.id;
+      packagingCategorySelect.value = item.category;
+      document.querySelector("#packaging-name").value = item.name;
+      document.querySelector("#packaging-size").value = item.size || "";
+      document.querySelector("#packaging-weight").value = item.weight || "";
+      document.querySelector("#packaging-material-spec").value = item.material_spec || "";
+      document.querySelector("#packaging-description").value = item.description || "";
+      packagingSubmitBtn.textContent = "수정 완료";
+      packagingCancelBtn.hidden = false;
+      window.scrollTo({ top: packagingForm.offsetTop - 80, behavior: "smooth" });
+    });
+    actions.appendChild(editBtn);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "btn";
+    delBtn.textContent = "삭제";
+    delBtn.addEventListener("click", async () => {
+      if (!confirm(`${item.name} 항목을 삭제하시겠습니까?`)) return;
+      await client.from("packaging_materials").delete().eq("id", item.id);
+      loadPackaging();
+    });
+    actions.appendChild(delBtn);
+
+    listItem.appendChild(actions);
+    packagingList.appendChild(listItem);
+  });
+}
+
+packagingForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  packagingStatusMsg.textContent = "저장 중...";
+
+  try {
+    const files = document.querySelector("#packaging-image").files;
+    const newImageUrls = files.length > 0 ? await uploadImages(files, "packaging-images") : [];
+
+    const editId = packagingEditId.value;
+    const payload = {
+      category: packagingCategorySelect.value,
+      name: document.querySelector("#packaging-name").value,
+      size: document.querySelector("#packaging-size").value || null,
+      weight: document.querySelector("#packaging-weight").value || null,
+      material_spec: document.querySelector("#packaging-material-spec").value || null,
+      description: document.querySelector("#packaging-description").value || null,
+    };
+
+    if (newImageUrls.length > 0) {
+      payload.image_url = newImageUrls[0];
+    }
+
+    if (editId) {
+      const { error } = await client.from("packaging_materials").update(payload).eq("id", editId);
+      if (error) throw error;
+    } else {
+      const { error } = await client.from("packaging_materials").insert(payload);
+      if (error) throw error;
+    }
+
+    packagingStatusMsg.textContent = "저장되었습니다";
+    resetPackagingForm();
+    loadPackaging();
+  } catch (error) {
+    packagingStatusMsg.textContent = "실패: " + error.message;
+  }
+});
+
 populateCountrySelects();
+populatePackagingCategorySelect();
 resetPostForm();
+resetPackagingForm();
 refreshAuthUI();

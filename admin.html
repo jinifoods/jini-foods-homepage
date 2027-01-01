@@ -42,11 +42,11 @@
   <section class="section" id="admin-section" hidden>
     <div class="container">
       <div class="admin-header-row">
-        <h1 class="section-title">진출로그 관리</h1>
+        <h1 class="section-title">지니김치 관리</h1>
         <button id="logout-btn" class="btn">로그아웃</button>
       </div>
 
-      <h2 class="admin-subtitle">국가 현황</h2>
+      <h2 class="admin-subtitle">진출로그 · 국가 현황</h2>
       <form id="country-form" class="contact-form admin-inline-form" novalidate>
         <div class="form-row">
           <label for="country-select">국가</label>
@@ -67,7 +67,7 @@
 
       <div id="country-list" class="admin-list"></div>
 
-      <h2 class="admin-subtitle">게시글 (진출준비 · 진출스토리 · 현지반응)</h2>
+      <h2 class="admin-subtitle">진출로그 · 게시글 (진출준비 · 진출스토리 · 현지반응)</h2>
       <form id="post-form" class="contact-form" novalidate>
         <input type="hidden" id="post-edit-id" value="" />
         <div class="form-row">
@@ -114,6 +114,44 @@
       </form>
 
       <div id="post-list" class="admin-list"></div>
+
+      <h2 class="admin-subtitle">포장재 목록</h2>
+      <form id="packaging-form" class="contact-form" novalidate>
+        <input type="hidden" id="packaging-edit-id" value="" />
+        <div class="form-row">
+          <label for="packaging-category">재질 분류</label>
+          <select id="packaging-category" required></select>
+        </div>
+        <div class="form-row">
+          <label for="packaging-name">이름 (예: 유리병 500g)</label>
+          <input id="packaging-name" type="text" required />
+        </div>
+        <div class="form-row">
+          <label for="packaging-size">사이즈</label>
+          <input id="packaging-size" type="text" placeholder="예: 지름 80mm x 높이 150mm" />
+        </div>
+        <div class="form-row">
+          <label for="packaging-weight">무게</label>
+          <input id="packaging-weight" type="text" placeholder="예: 약 320g" />
+        </div>
+        <div class="form-row">
+          <label for="packaging-material-spec">재질 상세</label>
+          <input id="packaging-material-spec" type="text" placeholder="예: 소다석회유리" />
+        </div>
+        <div class="form-row">
+          <label for="packaging-description">설명 (선택)</label>
+          <textarea id="packaging-description" rows="3"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="packaging-image">사진 (선택)</label>
+          <input id="packaging-image" type="file" accept="image/*" />
+        </div>
+        <button type="submit" class="btn btn-primary" id="packaging-submit-btn">자재 추가</button>
+        <button type="button" class="btn" id="packaging-cancel-btn" hidden>수정 취소</button>
+        <p id="packaging-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div id="packaging-list" class="admin-list"></div>
     </div>
   </section>
 </main>
@@ -121,6 +159,7 @@
 <script src="assets/js/vendor/supabase.js"></script>
 <script src="assets/js/supabase-config.js"></script>
 <script src="assets/js/country-map.js"></script>
+<script src="assets/js/packaging-data.js"></script>
 <script src="assets/js/admin.js"></script>
 </body>
 </html>
