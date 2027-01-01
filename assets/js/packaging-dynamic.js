@@ -105,8 +105,17 @@ function renderRecyclingQr() {
   downloadLink.href = qrImg.src;
   downloadLink.download = "jini-kimchi-recycling-qr.png";
   downloadLink.className = "btn btn-secondary packaging-qr-download";
-  downloadLink.textContent = "QR 다운로드";
+  downloadLink.textContent = "QR 다운로드 (PNG)";
   qrWrap.appendChild(downloadLink);
+
+  const svgString = qr.createSvgTag({ cellSize: 8, margin: 4 });
+  const svgBlob = new Blob([svgString], { type: "image/svg+xml" });
+  const svgDownloadLink = document.createElement("a");
+  svgDownloadLink.href = URL.createObjectURL(svgBlob);
+  svgDownloadLink.download = "jini-kimchi-recycling-qr.svg";
+  svgDownloadLink.className = "btn btn-secondary packaging-qr-download";
+  svgDownloadLink.textContent = "QR 다운로드 (SVG, 인쇄/라벨용)";
+  qrWrap.appendChild(svgDownloadLink);
 
   const visitLink = document.createElement("a");
   visitLink.href = "recycling.html";
