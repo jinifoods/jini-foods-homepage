@@ -1,5 +1,10 @@
-// 포장재 페이지: Supabase에서 자재 목록을 불러와 표시하고, 자재별 분리배출 안내 QR코드를 생성합니다.
+// 포장재 페이지: Supabase에서 자재 목록을 불러와 표시하고, 공용 분리배출 안내 QR코드를 생성합니다.
 document.addEventListener("DOMContentLoaded", async () => {
+  renderMaterialsList();
+  renderRecyclingQr();
+});
+
+async function renderMaterialsList() {
   const root = document.querySelector("#packaging-list-public");
   if (!root) return;
 
@@ -24,7 +29,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   materials.forEach((item) => {
     const categoryLabel = window.PACKAGING_CATEGORIES[item.category] || item.category;
-    const recyclingUrl = `${window.location.origin}/recycling.html?category=${item.category}`;
 
     const card = document.createElement("div");
     card.className = "packaging-card";
@@ -74,31 +78,39 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     card.appendChild(body);
-
-    const qrWrap = document.createElement("div");
-    qrWrap.className = "packaging-qr";
-
-    const qr = qrcode(0, "M");
-    qr.addData(recyclingUrl);
-    qr.make();
-
-    const qrImg = document.createElement("img");
-    qrImg.src = qr.createDataURL(6, 4);
-    qrImg.alt = `${item.name} 분리배출 안내 QR코드`;
-    qrWrap.appendChild(qrImg);
-
-    const qrCaption = document.createElement("span");
-    qrCaption.textContent = "분리배출 안내 QR";
-    qrWrap.appendChild(qrCaption);
-
-    const downloadLink = document.createElement("a");
-    downloadLink.href = qrImg.src;
-    downloadLink.download = `${item.name}-recycling-qr.png`;
-    downloadLink.className = "btn btn-secondary packaging-qr-download";
-    downloadLink.textContent = "QR 다운로드";
-    qrWrap.appendChild(downloadLink);
-
-    card.appendChild(qrWrap);
     root.appendChild(card);
   });
-});
+}
+
+function renderRecyclingQr() {
+  const qrWrap = document.querySelector("#packaging-recycling-qr");
+  if (!qrWrap) return;
+
+  const recyclingUrl = `${window.location.origin}/recycling.html`;
+
+  const qr = qrcode(0, "M");
+  qr.addData(recyclingUrl);
+  qr.make();
+
+  const qrImg = document.createElement("img");
+  qrImg.src = qr.createDataURL(8, 4);
+  qrImg.alt = "분리배출 안내 QR코드";
+  qrWrap.appendChild(qrImg);
+
+  const qrCaption = document.createElement("span");
+  qrCaption.textContent = "분리배출 안내 QR";
+  qrWrap.appendChild(qrCaption);
+
+  const downloadLink = document.createElement("a");
+  downloadLink.href = qrImg.src;
+  downloadLink.download = "jini-kimchi-recycling-qr.png";
+  downloadLink.className = "btn btn-secondary packaging-qr-download";
+  downloadLink.textContent = "QR 다운로드";
+  qrWrap.appendChild(downloadLink);
+
+  const visitLink = document.createElement("a");
+  visitLink.href = "recycling.html";
+  visitLink.className = "btn packaging-qr-download";
+  visitLink.textContent = "분리배출 안내 바로가기";
+  qrWrap.appendChild(visitLink);
+}

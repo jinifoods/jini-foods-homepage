@@ -1674,3 +1674,50 @@ body.intro-active {
     grid-template-columns: 1fr;
   }
 }
+
+.packaging-qr-standalone {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  max-width: 280px;
+  margin-top: 24px;
+}
+
+.packaging-qr-standalone img {
+  width: 160px;
+  height: 160px;
+}
+
+.eyebrow[hidden] {
+  display: none;
+}
+
+.recycling-gate-container {
+  max-width: 640px;
+  text-align: center;
+}
+
+.recycling-gate-container .section-title {
+  margin-bottom: 28px;
+}
+
+.recycling-gate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.recycling-gate-btn {
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.recycling-gate-btn:hover {
+  background: var(--color-badge-bg);
+  border-color: var(--color-accent);
+}
