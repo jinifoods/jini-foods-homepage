@@ -22,6 +22,10 @@ create table if not exists posts (
 alter table countries enable row level security;
 alter table posts enable row level security;
 
+-- 프로젝트 생성 시 "Grant API access to new tables automatically"를 켜지 않았다면 필요
+grant select on countries, posts to anon, authenticated;
+grant insert, update, delete on countries, posts to authenticated;
+
 -- 누구나 읽기 가능 (공개 홈페이지에서 표시)
 create policy "public read countries" on countries
   for select using (true);

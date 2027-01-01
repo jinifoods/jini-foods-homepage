@@ -486,6 +486,10 @@ body.intro-active {
   flex-wrap: wrap;
 }
 
+.btn[hidden] {
+  display: none;
+}
+
 .btn {
   display: inline-block;
   padding: 13px 26px;
