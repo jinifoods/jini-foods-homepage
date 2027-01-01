@@ -183,6 +183,8 @@ async function loadPosts() {
       postDateInput.value = post.published_on;
       document.querySelector("#post-title").value = post.title;
       document.querySelector("#post-body").value = post.body;
+      document.querySelector("#post-title-en").value = post.title_en || "";
+      document.querySelector("#post-body-en").value = post.body_en || "";
       postSubmitBtn.textContent = "수정 완료";
       postCancelBtn.hidden = false;
       window.scrollTo({ top: postForm.offsetTop - 80, behavior: "smooth" });
@@ -232,6 +234,8 @@ postForm.addEventListener("submit", async (e) => {
       published_on: postDateInput.value,
       title: document.querySelector("#post-title").value,
       body: document.querySelector("#post-body").value,
+      title_en: document.querySelector("#post-title-en").value || null,
+      body_en: document.querySelector("#post-body-en").value || null,
     };
 
     if (editId) {

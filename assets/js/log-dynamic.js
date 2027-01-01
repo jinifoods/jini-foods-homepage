@@ -86,11 +86,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const title = document.createElement("h3");
         title.textContent = post.title;
+        if (post.title_en) {
+          const titleEn = document.createElement("span");
+          titleEn.className = "label-en";
+          titleEn.textContent = post.title_en;
+          title.appendChild(titleEn);
+        }
         card.appendChild(title);
 
         const body = document.createElement("p");
         body.textContent = post.body;
         card.appendChild(body);
+
+        if (post.body_en) {
+          const bodyEn = document.createElement("p");
+          bodyEn.className = "body-en";
+          bodyEn.textContent = post.body_en;
+          card.appendChild(bodyEn);
+        }
 
         if (post.image_urls && post.image_urls.length > 0) {
           const media = document.createElement("div");

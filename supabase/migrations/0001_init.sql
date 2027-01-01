@@ -14,6 +14,8 @@ create table if not exists posts (
   country_code text,
   title text not null,
   body text not null,
+  title_en text,
+  body_en text,
   image_urls text[] not null default '{}',
   published_on date not null default current_date,
   created_at timestamptz not null default now()
