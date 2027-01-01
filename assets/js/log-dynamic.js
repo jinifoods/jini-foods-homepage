@@ -66,11 +66,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         const countryName = country ? country.ko : "";
         const categoryLabel = window.CATEGORY_LABELS[post.category] || post.category;
         const date = new Date(post.published_on);
-        const dateLabel = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}`;
+        const dateLabel = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
 
         const article = document.createElement("article");
         article.className = "log-entry";
         article.dataset.stage = post.category;
+
+        const card = document.createElement("div");
+        card.className = "log-card";
 
         const meta = document.createElement("div");
         meta.className = "log-meta";
@@ -79,10 +82,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <span class="stage-badge">${categoryLabel}</span>
           <span class="log-date">${dateLabel}</span>
         `;
-        article.appendChild(meta);
-
-        const card = document.createElement("div");
-        card.className = "log-card";
+        card.appendChild(meta);
 
         const title = document.createElement("h3");
         title.textContent = post.title;
