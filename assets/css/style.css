@@ -1375,8 +1375,9 @@ a {
 }
 
 .log-date {
-  font-size: 0.82rem;
-  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .stage-badge {
@@ -1391,6 +1392,12 @@ a {
 .log-country {
   font-weight: 700;
   font-size: 0.95rem;
+}
+
+.log-country .country-en {
+  font-weight: 500;
+  font-size: 0.85em;
+  color: var(--color-text-muted);
 }
 
 .log-card {

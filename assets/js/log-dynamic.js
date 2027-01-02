@@ -62,8 +62,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     } else {
       posts.forEach((post) => {
         const country = window.JINI_COUNTRY_BY_CODE[post.country_code];
-        const flag = country ? window.countryFlagEmoji(country.code) : "";
         const countryName = country ? country.ko : "";
+        const countryNameEn = country ? country.en : "";
         const categoryLabel = window.CATEGORY_LABELS[post.category] || post.category;
         const date = new Date(post.published_on);
         const dateLabel = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
@@ -78,9 +78,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         const meta = document.createElement("div");
         meta.className = "log-meta";
         meta.innerHTML = `
-          <span class="log-country">${flag ? flag + " " : ""}${countryName}</span>
-          <span class="stage-badge">${categoryLabel}</span>
           <span class="log-date">${dateLabel}</span>
+          <span class="log-country">${countryName}${countryNameEn ? ` <span class="country-en">${countryNameEn}</span>` : ""}</span>
+          <span class="stage-badge">${categoryLabel}</span>
         `;
         card.appendChild(meta);
 
